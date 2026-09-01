@@ -1,7 +1,6 @@
 ---
 name: jira-to-tickets
 description: Break an approved specification into vertical Jira tickets with acceptance criteria and dependency links, showing a dry-run before creation.
-disable-model-invocation: true
 ---
 
 # Jira to Tickets
