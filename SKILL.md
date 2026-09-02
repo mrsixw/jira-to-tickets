@@ -3,22 +3,40 @@ name: jira-to-tickets
 description: Break an approved specification into vertical Jira tickets with acceptance criteria and dependency links, showing a dry-run before creation.
 ---
 
-# Jira to Tickets
+# Jira to tickets
 
-## Workflow
+Turn an approved specification into a small delivery graph. Every ticket must
+trace to required behaviour; a standard catalogue is not sufficient evidence.
 
-1. Read [the Jira project profile contract](references/jira-profile-v1.md), load the project profile, and confirm its contract version.
-2. Inspect the repository and existing Jira work for duplicates and constraints.
-3. Draft vertical, independently verifiable tickets with clear ownership and blocking edges.
-4. Show a dry-run table containing summary, issue type, parent, scope, evidence, acceptance criteria, and dependencies.
-5. Wait for explicit approval of the exact list and hierarchy.
-6. Create stories and tasks in dependency order, then add supported parent and blocking links.
-7. Report created keys, skipped duplicates, failures, and the transport used.
+## Derive the delivery slices
 
-Do not create tickets merely because they appear in a standard catalog. Every ticket must trace to approved source evidence.
+1. Read [the Jira project profile contract], load
+   the project profile, and confirm its contract version.
+2. Read the approved specification, repository constraints, and existing Jira
+   work. Check for duplicates before proposing new work.
+3. Split the work into vertical slices that produce an observable, independently
+   verifiable result. Keep enabling work only when a delivery slice genuinely
+   depends on it.
+4. Give each ticket a clear boundary, source trace, acceptance criteria,
+   ownership expectation, validation approach, and blocking relationship.
 
-## Safety boundary
+## Preview, approve, and verify
 
-Use dry-run mode by default. Treat create, update, transition, assign, comment,
-link, and parent changes as mutations requiring explicit approval of the exact
-planned operations. A fixture transport is the required seam for local tests.
+Show a dry-run table with summary, issue type, parent, scope, evidence,
+acceptance criteria, dependencies, and creation order. State assumptions and
+unsupported links. Wait for explicit approval of the exact list and hierarchy.
+
+Use fixture or dry-run transport by default. Treat create, update, transition,
+assign, comment, link, and parent changes as mutations. After approval, create
+in dependency order, add only supported relationships, and read the results
+back.
+
+Report created keys and URLs, resulting hierarchy, skipped duplicates, partial
+failures, and the transport used. Stop on an unexpected mutation result rather
+than continuing with a corrupted hierarchy. Do not delete, revert, or re-link
+created issues without fresh approval; preserve and report their keys so the
+user can decide how to recover.
+
+---
+
+[the Jira project profile contract]: references/jira-profile-v1.md
