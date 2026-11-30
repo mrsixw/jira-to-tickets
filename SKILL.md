@@ -1,6 +1,6 @@
 ---
 name: jira-to-tickets
-description: Break an approved specification into vertical Jira tickets with acceptance criteria and dependency links, showing a dry-run before creation.
+description: Break an approved specification into vertical Jira tickets with acceptance criteria and dependency links, showing a dry-run before creation. Use when the user asks to split a spec or epic into Jira tickets.
 ---
 
 # Jira to tickets
@@ -10,8 +10,10 @@ trace to required behaviour; a standard catalogue is not sufficient evidence.
 
 ## Derive the delivery slices
 
-1. Read [the Jira project profile contract], load
-   the project profile, and confirm its contract version.
+1. Read [the Jira project profile contract], then load the target project's
+   profile and confirm its contract version. For DISC the profile is the
+   `disc-jira` skill's `references/jira-profile-v1.md`. For any other project,
+   ask the user for its profile; without one, stay in draft mode.
 2. Read the approved specification, repository constraints, and existing Jira
    work. Check for duplicates before proposing new work.
 3. Split the work into vertical slices that produce an observable, independently
@@ -27,7 +29,9 @@ acceptance criteria, dependencies, and creation order. State assumptions and
 unsupported links. Wait for explicit approval of the exact list and hierarchy.
 
 Use fixture or dry-run transport by default. Treat create, update, transition,
-assign, comment, link, and parent changes as mutations. After approval, create
+assign, comment, link, and parent changes as mutations. Use `jira-access` to
+select and authenticate the Jira transport. Descriptions and comments follow
+`agent-policy` → `references/issues.md` and `references/attribution.md`. After approval, create
 in dependency order, add only supported relationships, and read the results
 back.
 
