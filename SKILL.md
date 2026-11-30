@@ -34,7 +34,8 @@ Show a dry-run table with summary, issue type, parent, scope, evidence,
 acceptance criteria, dependencies, and creation order. State assumptions and
 unsupported links. Wait for explicit approval of the exact list and hierarchy.
 
-Use fixture or dry-run transport by default. Treat create, update, transition,
+Live reads may use the configured transport; keep every write on fixture or
+dry-run transport until approval. Treat create, update, transition,
 assign, comment, link, and parent changes as mutations. Descriptions and comments follow
 the user's standing rules for issue content and attribution. After approval, create
 in dependency order, add only supported relationships, and read the results
