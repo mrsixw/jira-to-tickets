@@ -8,15 +8,18 @@ description: Break an approved specification into vertical Jira tickets with acc
 Turn an approved specification into a small delivery graph. Every ticket must
 trace to required behaviour; a standard catalogue is not sufficient evidence.
 
-Use `jira-access` to select and authenticate the Jira transport for every
-Jira read and write in this workflow.
+For every Jira read and write in this workflow, use `jira-access` to select
+and authenticate the transport where it is installed; otherwise use the
+configured native Jira transport, with a configured CLI adapter as the
+fallback.
 
 ## Derive the delivery slices
 
 1. Read [the Jira project profile contract], then load the target project's
-   profile and confirm its contract version. For DISC the profile is the
-   `disc-jira` skill's `references/jira-profile-v1.md`. For any other project,
-   ask the user for its profile; without one, stay in draft mode.
+   profile and confirm its contract version. Take the profile the user names;
+   otherwise look for an installed skill that declares itself the profile
+   provider for the target project and load its profile. Only when neither
+   exists, ask the user for one and stay in draft mode.
 2. Read the approved specification, repository constraints, and existing Jira
    work. Check for duplicates before proposing new work.
 3. Split the work into vertical slices that produce an observable, independently
@@ -33,7 +36,7 @@ unsupported links. Wait for explicit approval of the exact list and hierarchy.
 
 Use fixture or dry-run transport by default. Treat create, update, transition,
 assign, comment, link, and parent changes as mutations. Descriptions and comments follow
-`agent-policy` → `references/issues.md` and `references/attribution.md`. After approval, create
+the user's standing rules for issue content and attribution. After approval, create
 in dependency order, add only supported relationships, and read the results
 back.
 
