@@ -17,9 +17,9 @@ fallback.
 
 1. Read [the Jira project profile contract], then load the target project's
    profile and confirm its contract version. Take the profile the user names;
-   otherwise look for an installed skill that declares itself the profile
-   provider for the target project and load its profile. Only when neither
-   exists, ask the user for one and stay in draft mode.
+   otherwise load the one an installed skill that declares itself the target
+   project's profile provider supplies, or the local Jira adapter's. Only when
+   none exists, ask the user for one and stay in draft mode.
 2. Read the approved specification, repository constraints, and existing Jira
    work. Check for duplicates before proposing new work.
 3. Split the work into vertical slices that produce an observable, independently
