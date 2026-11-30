@@ -8,6 +8,9 @@ description: Break an approved specification into vertical Jira tickets with acc
 Turn an approved specification into a small delivery graph. Every ticket must
 trace to required behaviour; a standard catalogue is not sufficient evidence.
 
+Use `jira-access` to select and authenticate the Jira transport for every
+Jira read and write in this workflow.
+
 ## Derive the delivery slices
 
 1. Read [the Jira project profile contract], then load the target project's
@@ -29,8 +32,7 @@ acceptance criteria, dependencies, and creation order. State assumptions and
 unsupported links. Wait for explicit approval of the exact list and hierarchy.
 
 Use fixture or dry-run transport by default. Treat create, update, transition,
-assign, comment, link, and parent changes as mutations. Use `jira-access` to
-select and authenticate the Jira transport. Descriptions and comments follow
+assign, comment, link, and parent changes as mutations. Descriptions and comments follow
 `agent-policy` → `references/issues.md` and `references/attribution.md`. After approval, create
 in dependency order, add only supported relationships, and read the results
 back.
